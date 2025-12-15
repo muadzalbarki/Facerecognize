@@ -1,272 +1,161 @@
-Sistem Absensi Wajah (Face Recognition Attendance System)
-https://img.shields.io/badge/arsitektur-web%2520gui%2520%252B%2520python%2520backend-blue
-https://img.shields.io/badge/python-3.8%252B-green
-https://img.shields.io/badge/opencv-4.5%252B-orange
-https://img.shields.io/badge/lisensi-MIT-blue
+# 🎯 Face Recognition Attendance System (OpenCV + Web)
 
-Sistem absensi otomatis berbasis pengenalan wajah menggunakan Python, OpenCV, dan server HTTP sederhana dengan antarmuka web.
+![Python](https://img.shields.io/badge/Python-3.x-blue)
+![OpenCV](https://img.shields.io/badge/OpenCV-Contrib-green)
+![Platform](https://img.shields.io/badge/Platform-Linux-orange)
+![Status](https://img.shields.io/badge/Status-Academic%20Project-success)
 
-📋 Fitur Utama
-Registrasi Wajah: Menangkap dan melatih data wajah dengan nama
+Sistem ini merupakan **aplikasi absensi berbasis pengenalan wajah (Face Recognition)** menggunakan **OpenCV (LBPH)** dengan **Web GUI** sebagai antarmuka pengguna. Sistem dirancang menggunakan arsitektur **client–server**, di mana Web bertindak sebagai client dan Python sebagai backend pemrosesan citra.
 
-Pengenalan Wajah: Deteksi dan pengenalan wajah secara real-time
+---
 
-Pencatatan Absensi: Log absensi otomatis dengan timestamp
+## 📌 Fitur Utama
 
-Antarmuka Web: GUI berbasis browser yang mudah digunakan
+* 📷 Capture dataset wajah melalui Web
+* 🧠 Training model LBPH otomatis
+* ✅ Absensi wajah real-time
+* 📄 Penyimpanan absensi ke CSV
+* 🌐 Web GUI sederhana & user friendly
+* 🔒 Kamera aktif hanya saat dibutuhkan
 
-Ekspor CSV: Data absensi diekspor ke format CSV
+---
 
-Cross-Platform: Berjalan di Windows, Linux, dan macOS
+## 🧰 Teknologi yang Digunakan
 
-🏗️ Arsitektur Sistem
-text
-Frontend (Browser Web) ↔ Server HTTP (Python) ↔ Backend Processing (OpenCV)
-        │                          │                          │
-    HTML/CSS/JS           SimpleHTTPRequestHandler     Deteksi Wajah
-    Antarmuka Pengguna       Penanganan Rute         Pengenalan LBPH
-                                                   Pencatatan Absensi
-📁 Struktur Proyek
-text
+* Python 3
+* OpenCV (opencv-contrib-python)
+* Haar Cascade Classifier
+* LBPH Face Recognizer
+* HTTP Server (SimpleHTTPRequestHandler)
+* HTML, CSS, JavaScript
+
+---
+
+## 📂 Struktur Direktori
+
+```bash
 Facerecognize/
-├── dataset/           # Dataset gambar wajah terorganisir berdasarkan ID
-├── trainer/           # Model LBPH yang sudah dilatih (trainer.yml)
-├── web/               # File antarmuka web
-│   ├── index.html     # Halaman web utama
-│   ├── style.css      # Gaya tampilan
-│   └── script.js      # Logika frontend
-├── absen.csv          # Catatan absensi (tergenerate otomatis)
-├── capture.py         # Script penangkapan wajah
-├── haarcascade_frontalface_default.xml  # Haar cascade untuk deteksi wajah
-├── names.txt          # Mapping ID-Nama (tergenerate otomatis)
-├── recognize.py       # Pengenalan wajah dan absensi
-├── server.py          # Backend server web
-├── training.py        # Script pelatihan model
-└── requirements.txt   # Dependensi Python
-🚀 Memulai Cepat
-Prasyarat
-Python 3.8 atau lebih tinggi
+├── dataset/                # Dataset wajah per ID
+│   ├── 1/
+│   ├── 2/
+│
+├── trainer/
+│   └── trainer.yml         # Model hasil training
+│
+├── web/
+│   ├── index.html          # Web UI
+│   ├── script.js           # Logic request ke server
+│   ├── style.css           # Styling
+│
+├── absen.csv               # Data absensi
+├── capture.py              # Capture dataset wajah
+├── training.py             # Training model LBPH
+├── recognize.py            # Recognition & absensi
+├── server.py               # Web server
+├── names.txt               # Mapping ID dan nama
+├── haarcascade_frontalface_default.xml
+```
 
-Kamera web
+---
 
-Browser web modern
+## ⚙️ Instalasi
 
-Instalasi
-Clone dan masuk ke direktori
+### 1️⃣ Clone Repository
 
-bash
-git clone https://github.com/usernameanda/facerecognize.git
+```bash
+git clone https://github.com/username/facerecognize.git
 cd facerecognize
-Instal dependensi
+```
 
-bash
-pip install opencv-python numpy
-Jalankan sistem
+### 2️⃣ Install Dependency
 
-bash
+```bash
+pip install opencv-contrib-python numpy
+```
+
+---
+
+## ▶️ Menjalankan Aplikasi
+
+### Jalankan Web Server
+
+```bash
 python server.py
-Akses aplikasi
-Buka browser dan kunjungi: http://localhost:8000
+```
 
-📖 Panduan Penggunaan
-1. Registrasi Orang Baru
-Buka http://localhost:8000
+### Akses di Browser
 
-Masukkan nama pada form registrasi
+```text
+http://localhost:8000
+```
 
-Posisikan wajah di depan kamera
+---
 
-Sistem akan menangkap 50 gambar secara otomatis
+## 🧪 Alur Kerja Sistem
 
-Model akan dilatih ulang dengan data baru
+1. User membuka Web GUI
+2. User melakukan **Capture Wajah**
+3. Sistem menyimpan dataset ke folder `dataset/`
+4. Model dilatih dan disimpan ke `trainer/trainer.yml`
+5. User melakukan **Absen Wajah**
+6. Data kehadiran tersimpan di `absen.csv`
 
-2. Melakukan Absensi
-Klik tombol "Absen"
+---
 
-Lihat ke arah kamera
+## 🧠 Algoritma
 
-Sistem akan mengenali wajah dan mencatat absensi
+### LBPH (Local Binary Pattern Histogram)
 
-Konfirmasi akan muncul di layar
+* Stabil terhadap perubahan pencahayaan
+* Cocok untuk dataset kecil
+* Cepat dan efisien
 
-3. Melihat Catatan Absensi
-Data disimpan di absen.csv
+### Haar Cascade
 
-Format: ID, Nama, Tanggal, Jam
+Digunakan untuk mendeteksi wajah sebelum proses pengenalan.
 
-Dapat dibuka dengan Excel, Google Sheets, atau editor teks
+---
 
-🧠 Implementasi Teknis
-Komponen Inti
-capture.py - Registrasi Wajah
-python
-# Proses utama:
-1. Load classifier Haar Cascade
-2. Generate ID unik untuk setiap orang
-3. Capture 50 gambar wajah (200x200 grayscale)
-4. Simpan ke folder dataset/{id}/
-5. Update mapping names.txt
-training.py - Pelatihan Model
-python
-# Proses utama:
-1. Load semua gambar wajah dari dataset
-2. Ekstrak fitur LBPH
-3. Latih recognizer dengan label ID
-4. Simpan model sebagai trainer/trainer.yml
-recognize.py - Pengenalan Wajah
-python
-# Proses utama:
-1. Load model LBPH yang sudah dilatih
-2. Deteksi wajah di video real-time
-3. Prediksi identitas dengan skor confidence
-4. Catat absensi jika confidence < 70
-5. Ekspor ke absen.csv
-server.py - Server Web
-python
-# Endpoint utama:
-GET /              → Sajikan antarmuka web
-GET /capture?nama= → Eksekusi capture.py
-GET /absen         → Eksekusi recognize.py
-⚙️ Konfigurasi
-Pengaturan Kamera
-Edit di capture.py dan recognize.py:
+## 🌐 Kenapa Menggunakan Web GUI?
 
-python
-# Ubah indeks kamera jika perlu
-cam = cv2.VideoCapture(1, cv2.CAP_V4L2)  # Ubah 1 menjadi 0, 2, dst.
-Pengaturan Penangkapan Gambar
-python
-# Di capture.py
-MAX_CAPTURE = 50       # Jumlah gambar training per orang
-IMAGE_SIZE = (200, 200)  # Resolusi untuk training
-Sensitivitas Pengenalan
-python
-# Di recognize.py
-THRESHOLD_CONFIDENCE = 70  # Lebih rendah = pengenalan lebih ketat
-🔍 Pemecahan Masalah
-Masalah	Solusi
-Kamera tidak terdeteksi	Ubah VideoCapture(1) menjadi VideoCapture(0)
-Akurasi pengenalan rendah	Pastikan pencahayaan baik, tingkatkan jumlah gambar training
-Antarmuka web tidak loading	Cek apakah server berjalan di port 8000
-Module tidak ditemukan	Jalankan pip install -r requirements.txt
-Perintah Debug
-bash
-# Test komponen individual
-python capture.py "Nama Test"
-python training.py
-python recognize.py
-📊 Metrik Performa
-Akurasi: >95% dengan kondisi optimal
+* Lebih mudah digunakan (tanpa CLI)
+* Pemisahan UI dan backend
+* Mudah dikembangkan ke sistem terdistribusi
+* Siap diintegrasikan dengan database / IoT
 
-Waktu Proses: ~100ms per pengenalan
+---
 
-Waktu Training: ~30 detik untuk 50 gambar
+## 📊 Output Sistem
 
-Penyimpanan: ~50KB per orang terdaftar
+* Dataset wajah → `dataset/`
+* Model wajah → `trainer/trainer.yml`
+* Data absensi → `absen.csv`
 
-Memori: ~150MB selama operasi
+---
 
-🛠️ Panduan Kustomisasi
-Menambahkan Fitur Baru
-Integrasi Database
+## ⚠️ Catatan
 
-python
-# Ganti CSV dengan SQLite/MySQL
-import sqlite3
-conn = sqlite3.connect('absensi.db')
-Dukungan Multi-Kamera
+* Gunakan pencahayaan yang cukup
+* Minimal 30–50 gambar per orang
+* Pastikan kamera tidak digunakan aplikasi lain
 
-python
-# Izinkan pemilihan kamera di antarmuka web
-camera_id = request.args.get('camera', 0)
-Streaming Real-time
+---
 
-python
-# Implementasikan streaming MJPEG untuk tampilan langsung
-Menyesuaikan Algoritma
-python
-# Di training.py - Ganti dengan algoritma lain
-# recognizer = cv2.face.LBPHFaceRecognizer_create()
-recognizer = cv2.face.EigenFaceRecognizer_create()
-# atau
-recognizer = cv2.face.FisherFaceRecognizer_create()
-📈 Roadmap Pengembangan
-Fase 1 (Selesai) ✅
-Registrasi wajah dasar
+## 🎓 Kegunaan
 
-Pengenalan LBPH
+* Praktikum Computer Vision
+* Studi kasus sistem absensi otomatis
 
-Antarmuka web
+---
 
-Logging CSV
+## 📜 Lisensi
 
-Fase 2 (Dalam Pengembangan) 🔄
-Deteksi multi-wajah
+Proyek ini bersifat **open-source** untuk keperluan **akademik dan pembelajaran**.
 
-Laporan absensi
+---
 
-Manajemen pengguna
+## 👨‍💻 Author
 
-Ekspor ke PDF/Excel
+Nama : Mu'adz Al Barki Topik : Machine Learning – KNN Tahun : 2025
 
-Fase 3 (Direncanakan) 📅
-Model deep learning
-
-Aplikasi mobile
-
-Deployment cloud
-
-Integrasi API
-
-🤝 Kontribusi
-Kami menerima kontribusi! Silakan lihat Panduan Kontribusi.
-
-Fork repository
-
-Buat branch fitur
-
-Commit perubahan Anda
-
-Push ke branch
-
-Buka Pull Request
-
-Standar Kode
-Ikuti standar PEP 8
-
-Tambahkan komentar untuk logika kompleks
-
-Update dokumentasi sesuai perubahan
-
-Test perubahan secara menyeluruh
-
-📄 Lisensi
-Lisensi MIT - lihat file LICENSE untuk detail.
-
-🙏 Ucapan Terima Kasih
-OpenCV untuk library computer vision
-
-Python bahasa pemrograman
-
-Kontributor dan tester
-
-📞 Dukungan Teknis
-
-Email: muadzalbarki@gmail.com
-
-Dokumentasi: Wiki
-
-Pertanyaan Umum
-Q: Berapa banyak gambar yang dibutuhkan untuk training?
-A: Minimal 30 gambar, optimal 50 gambar per orang.
-
-Q: Apakah sistem bisa mengenali wajah dengan kacamata?
-A: Ya, pastikan juga mendaftarkan wajah dengan kacamata.
-
-Q: Bagaimana cara reset data?
-A: Hapus folder dataset, trainer, dan file names.txt, absen.csv.
-
-🌟 Dukung Proyek Ini
-Jika proyek ini bermanfaat, berikan bintang! ⭐
-
-Dibuat dengan ❤️ untuk sistem absensi modern
+###Dikembangkan sebagai proyek pembelajaran Computer Vision & Software Engineering.
